@@ -1,0 +1,352 @@
+<!DOCTYPE html>
+<html lang="es" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Yovi Barbershop | Barbería en Zaragoza</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Oswald:wght@400;700&family=Playfair+Display:ital,wght@0,700;1,700&family=Roboto:wght@300;400;700&display=swap" rel="stylesheet">
+    <style>
+        body { font-family: 'Roboto', sans-serif; }
+        h1, h2, h3, .nav-link { font-family: 'Oswald', sans-serif; }
+        .accent-font { font-family: 'Playfair Display', serif; }
+        .bg-gold { background-color: #c5a059; }
+        .text-gold { color: #c5a059; }
+        .border-gold { border-color: #c5a059; }
+        
+        .hero-gradient {
+            background: linear-gradient(rgba(0,0,0,0.7), rgba(0,0,0,0.7)), url('https://images.unsplash.com/photo-1503951914875-452162b0f3f1?ixlib=rb-4.0.3&auto=format&fit=crop&w=1920&q=80');
+            background-size: cover;
+            background-position: center;
+        }
+
+        .legal-modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.9);
+            z-index: 1000;
+            overflow-y: auto;
+            padding: 2rem;
+        }
+
+        /* Estilo para el contenedor del mapa */
+        .map-container {
+            position: relative;
+            overflow: hidden;
+            width: 100%;
+            height: 400px; /* Altura fija para mayor estabilidad visual */
+            border-radius: 0.5rem;
+            border: 1px solid #27272a;
+        }
+    </style>
+</head>
+<body class="bg-zinc-950 text-zinc-100">
+
+    <!-- Navegación -->
+    <nav class="fixed w-full z-50 bg-zinc-950/90 border-b border-zinc-800 backdrop-blur-sm">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between h-20 items-center">
+                <div class="flex-shrink-0 flex items-center">
+                    <span class="text-2xl font-bold tracking-tighter text-gold">YOVI <span class="text-white">BARBERSHOP</span></span>
+                </div>
+                <div class="hidden md:flex space-x-8 uppercase text-sm tracking-widest font-medium">
+                    <a href="#inicio" class="hover:text-gold transition-colors">Inicio</a>
+                    <a href="#servicios" class="hover:text-gold transition-colors">Servicios</a>
+                    <a href="#horario" class="hover:text-gold transition-colors">Horario</a>
+                    <a href="#ubicacion" class="hover:text-gold transition-colors">Ubicación</a>
+                </div>
+                <div>
+                    <a href="tel:652600580" class="bg-gold hover:bg-yellow-600 text-black px-6 py-2 rounded-sm font-bold transition-all uppercase text-sm">
+                        Llamar ahora
+                    </a>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section id="inicio" class="hero-gradient h-screen flex items-center justify-center text-center px-4">
+        <div class="max-w-3xl">
+            <p class="text-gold uppercase tracking-[0.3em] mb-4">Maestros Barberos en Zaragoza</p>
+            <h1 class="text-5xl md:text-7xl font-bold mb-6 italic accent-font">Corte, Estilo y Tradición.</h1>
+            <p class="text-zinc-300 text-lg mb-8 max-w-xl mx-auto">Tu confianza es nuestra prioridad. Visítanos en el corazón de Zaragoza para una experiencia de cuidado masculino excepcional.</p>
+            <div class="flex flex-col sm:flex-row gap-4 justify-center">
+                <button onclick="document.getElementById('booking').scrollIntoView()" class="bg-gold text-black px-8 py-4 font-bold uppercase tracking-widest hover:scale-105 transition-transform">
+                    Reservar Online
+                </button>
+                <a href="#servicios" class="border border-white/30 px-8 py-4 font-bold uppercase tracking-widest hover:bg-white hover:text-black transition-all">
+                    Ver Servicios
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Estadísticas Rápidas -->
+    <section class="py-12 bg-zinc-900 border-y border-zinc-800">
+        <div class="max-w-7xl mx-auto px-4 grid grid-cols-2 md:grid-cols-4 gap-8 text-center">
+            <div>
+                <p class="text-3xl font-bold text-gold">4,7/5</p>
+                <p class="text-zinc-500 text-sm uppercase">Puntuación Google</p>
+            </div>
+            <div>
+                <p class="text-3xl font-bold text-gold">+500</p>
+                <p class="text-zinc-500 text-sm uppercase">Clientes Felices</p>
+            </div>
+            <div>
+                <p class="text-3xl font-bold text-gold">8+</p>
+                <p class="text-zinc-500 text-sm uppercase">Años Exp.</p>
+            </div>
+            <div>
+                <p class="text-3xl font-bold text-gold">100%</p>
+                <p class="text-zinc-500 text-sm uppercase">Dedicación</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Servicios -->
+    <section id="servicios" class="py-24 px-4 bg-zinc-950">
+        <div class="max-w-5xl mx-auto">
+            <div class="text-center mb-16">
+                <h2 class="text-4xl font-bold mb-4 uppercase tracking-tighter">Nuestros Servicios</h2>
+                <div class="w-24 h-1 bg-gold mx-auto"></div>
+            </div>
+
+            <div class="grid md:grid-cols-2 gap-12">
+                <!-- Servicio 1 -->
+                <div class="flex justify-between items-end border-b border-zinc-800 pb-4 hover:border-gold transition-colors group">
+                    <div>
+                        <h3 class="text-xl font-bold group-hover:text-gold transition-colors">Corte de Pelo Caballero</h3>
+                        <p class="text-zinc-500 text-sm">Clásico, degradado o moderno. Incluye lavado.</p>
+                    </div>
+                    <span class="text-xl font-bold text-gold">15€</span>
+                </div>
+                <!-- Servicio 2 -->
+                <div class="flex justify-between items-end border-b border-zinc-800 pb-4 hover:border-gold transition-colors group">
+                    <div>
+                        <h3 class="text-xl font-bold group-hover:text-gold transition-colors">Arreglo de Barba</h3>
+                        <p class="text-zinc-500 text-sm">Perfilado, hidratación y toalla caliente.</p>
+                    </div>
+                    <span class="text-xl font-bold text-gold">10€</span>
+                </div>
+                <!-- Servicio 3 -->
+                <div class="flex justify-between items-end border-b border-zinc-800 pb-4 hover:border-gold transition-colors group">
+                    <div>
+                        <h3 class="text-xl font-bold group-hover:text-gold transition-colors">Corte + Barba Premium</h3>
+                        <p class="text-zinc-500 text-sm">El pack completo para un look perfecto.</p>
+                    </div>
+                    <span class="text-xl font-bold text-gold">22€</span>
+                </div>
+                <!-- Servicio 4 -->
+                <div class="flex justify-between items-end border-b border-zinc-800 pb-4 hover:border-gold transition-colors group">
+                    <div>
+                        <h3 class="text-xl font-bold group-hover:text-gold transition-colors">Corte Infantil</h3>
+                        <p class="text-zinc-500 text-sm">Para los más pequeños de la casa.</p>
+                    </div>
+                    <span class="text-xl font-bold text-gold">12€</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Sección Horario y Ubicación -->
+    <section id="horario" class="py-24 px-4 bg-zinc-900">
+        <div class="max-w-7xl mx-auto grid md:grid-cols-2 gap-16 items-center">
+            
+            <div class="bg-zinc-950 p-8 md:p-12 border border-zinc-800 rounded-lg">
+                <h2 class="text-3xl font-bold mb-8 uppercase">Horario de Apertura</h2>
+                <ul class="space-y-4">
+                    <li class="flex justify-between border-b border-zinc-800 pb-2">
+                        <span class="text-zinc-400">Lunes - Viernes</span>
+                        <span class="font-mono text-sm sm:text-base">10:00 - 14:00 | 17:00 - 21:00</span>
+                    </li>
+                    <li class="flex justify-between border-b border-zinc-800 pb-2 text-gold font-bold">
+                        <span>Sábado</span>
+                        <span class="font-mono">09:00 - 14:00</span>
+                    </li>
+                    <li class="flex justify-between border-b border-zinc-800 pb-2 text-zinc-600">
+                        <span>Domingo</span>
+                        <span>Cerrado</span>
+                    </li>
+                </ul>
+                <div class="mt-8 p-4 bg-zinc-900 border-l-4 border-gold italic">
+                    <p class="text-sm">"Atención personalizada con o sin cita previa (sujeto a disponibilidad)."</p>
+                </div>
+            </div>
+
+            <div id="ubicacion" class="space-y-6">
+                <h2 class="text-3xl font-bold uppercase">Ubicación</h2>
+                <p class="text-zinc-400">
+                    <i class="fas fa-map-marker-alt text-gold mr-2"></i>
+                    Av. de José Anselmo Clavé, 27, 50004 Zaragoza
+                </p>
+                
+                <!-- Mapa Interactivo Optimizado -->
+                <div class="map-container shadow-xl">
+                    <iframe 
+                        src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d2985.3524673836173!2d-0.8938221234057852!3d41.65014167126749!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0xd5914ed03b30f57%3A0xb3634e565983758b!2sAv.%20de%20Jos%C3%A9%20Anselmo%20Clav%C3%A9%2C%2027%2C%2050004%20Zaragoza!5e0!3m2!1ses!2ses!4v1715500000000!5m2!1ses!2ses" 
+                        width="100%" 
+                        height="100%" 
+                        style="border:0;" 
+                        allowfullscreen="" 
+                        loading="lazy" 
+                        referrerpolicy="no-referrer-when-downgrade">
+                    </iframe>
+                </div>
+
+                <div class="flex flex-col sm:flex-row gap-4">
+                    <a href="https://www.google.com/maps/dir//Av.+de+Jos%C3%A9+Anselmo+Clav%C3%A9,+27,+50004+Zaragoza" target="_blank" class="flex-1 text-center bg-white text-black py-4 font-bold uppercase text-xs tracking-widest hover:bg-zinc-200 transition-colors">
+                        Abrir en Google Maps
+                    </a>
+                    <a href="tel:652600580" class="flex-1 text-center border border-zinc-700 py-4 font-bold uppercase text-xs tracking-widest hover:border-gold transition-colors">
+                        <i class="fas fa-phone mr-2"></i> 652 60 05 80
+                    </a>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- Reserva Online Simulado -->
+    <section id="booking" class="py-24 px-4 bg-zinc-950">
+        <div class="max-w-xl mx-auto bg-zinc-900 border border-zinc-800 p-8 rounded-xl shadow-2xl">
+            <h2 class="text-3xl font-bold mb-6 text-center uppercase tracking-tight">Reservar Cita</h2>
+            <form id="reservationForm" class="space-y-4">
+                <div>
+                    <label class="block text-xs uppercase text-zinc-500 mb-1">Nombre Completo</label>
+                    <input type="text" required class="w-full bg-zinc-800 border border-zinc-700 rounded p-3 focus:outline-none focus:border-gold text-white">
+                </div>
+                <div class="grid grid-cols-2 gap-4">
+                    <div>
+                        <label class="block text-xs uppercase text-zinc-500 mb-1">Servicio</label>
+                        <select class="w-full bg-zinc-800 border border-zinc-700 rounded p-3 focus:outline-none focus:border-gold text-white">
+                            <option>Corte Caballero</option>
+                            <option>Arreglo Barba</option>
+                            <option>Corte + Barba</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label class="block text-xs uppercase text-zinc-500 mb-1">Fecha</label>
+                        <input type="date" required class="w-full bg-zinc-800 border border-zinc-700 rounded p-3 focus:outline-none focus:border-gold text-white">
+                    </div>
+                </div>
+                <div class="flex items-start gap-2 pt-2">
+                    <input type="checkbox" required id="privacy" class="mt-1 accent-gold">
+                    <label for="privacy" class="text-xs text-zinc-500">He leído y acepto la <button type="button" onclick="showLegal('privacidad')" class="text-gold underline">política de privacidad</button>.</label>
+                </div>
+                <button type="submit" class="w-full bg-gold text-black py-4 font-bold uppercase tracking-widest hover:bg-yellow-600 transition-colors">
+                    Confirmar Reserva
+                </button>
+            </form>
+            <div id="formSuccess" class="hidden mt-4 p-4 bg-green-900/30 border border-green-700 text-green-400 text-sm text-center">
+                ¡Petición enviada! Nos pondremos en contacto contigo pronto por teléfono.
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-zinc-950 border-t border-zinc-900 py-12 px-4">
+        <div class="max-w-7xl mx-auto text-center">
+            <div class="mb-8">
+                <span class="text-2xl font-bold text-gold uppercase tracking-widest">YOVI BARBERSHOP</span>
+                <p class="text-zinc-500 text-sm mt-2">Artesanía y estilo en el centro de Zaragoza.</p>
+            </div>
+            <div class="flex justify-center space-x-8 mb-8 text-xl">
+                <a href="#" class="text-zinc-500 hover:text-gold transition-colors"><i class="fab fa-instagram"></i></a>
+                <a href="#" class="text-zinc-500 hover:text-gold transition-colors"><i class="fab fa-facebook-f"></i></a>
+                <a href="https://wa.me/34652600580" class="text-zinc-500 hover:text-gold transition-colors"><i class="fab fa-whatsapp"></i></a>
+            </div>
+            <div class="flex flex-wrap justify-center gap-x-8 gap-y-4 text-xs text-zinc-600 uppercase tracking-widest">
+                <button onclick="showLegal('aviso')" class="hover:text-white transition-colors">Aviso Legal</button>
+                <button onclick="showLegal('privacidad')" class="hover:text-white transition-colors">Política de Privacidad</button>
+                <button onclick="showLegal('cookies')" class="hover:text-white transition-colors">Política de Cookies</button>
+            </div>
+            <p class="mt-8 text-zinc-700 text-[10px] tracking-[0.2em] uppercase">&copy; 2024 Yovi Barbershop. Zaragoza, España.</p>
+        </div>
+    </footer>
+
+    <!-- Banner Cookies -->
+    <div id="cookieBanner" class="fixed bottom-0 left-0 w-full bg-zinc-900 border-t border-gold p-4 z-[2000] flex flex-col md:flex-row justify-between items-center gap-4 transition-transform translate-y-0">
+        <p class="text-sm text-zinc-300">Utilizamos cookies para garantizar que tengas la mejor experiencia. <button onclick="showLegal('cookies')" class="text-gold underline">Más info</button></p>
+        <div class="flex gap-4">
+            <button onclick="closeCookies()" class="text-xs uppercase font-bold text-zinc-500">Rechazar</button>
+            <button onclick="closeCookies()" class="bg-gold text-black px-6 py-2 text-xs font-bold uppercase rounded-sm hover:bg-yellow-600">Aceptar todas</button>
+        </div>
+    </div>
+
+    <!-- Modales Legales -->
+    <div id="legalModal" class="legal-modal">
+        <div class="max-w-4xl mx-auto bg-zinc-900 p-8 md:p-12 rounded-lg border border-zinc-800">
+            <div class="flex justify-between items-start mb-8">
+                <h2 id="legalTitle" class="text-3xl font-bold text-gold uppercase">Título Legal</h2>
+                <button onclick="hideLegal()" class="text-3xl text-zinc-500 hover:text-white transition-colors">&times;</button>
+            </div>
+            <div id="legalContent" class="text-zinc-400 space-y-6 text-sm leading-relaxed overflow-y-auto max-h-[70vh] pr-4">
+                <!-- Inyección dinámica -->
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Lógica del Formulario
+        document.getElementById('reservationForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            this.classList.add('hidden');
+            document.getElementById('formSuccess').classList.remove('hidden');
+        });
+
+        // Gestión de Cookies
+        function closeCookies() {
+            document.getElementById('cookieBanner').style.transform = 'translateY(100%)';
+            localStorage.setItem('cookiesAccepted_yovi', 'true');
+        }
+
+        if(localStorage.getItem('cookiesAccepted_yovi')) {
+            document.getElementById('cookieBanner').style.display = 'none';
+        }
+
+        // Textos Legales
+        const legalTexts = {
+            aviso: `
+                <h3 class="text-white font-bold text-lg">1. Datos Identificativos</h3>
+                <p>En cumplimiento con el artículo 10 de la Ley 34/2002, de 11 de julio, de Servicios de la Sociedad de la Información y del Comercio Electrónico, se informa que el sitio web es gestionado por YOVI BARBERSHOP, con dirección en Av. de José Anselmo Clavé, 27, 50004 Zaragoza.</p>
+                <h3 class="text-white font-bold text-lg">2. Propiedad Intelectual</h3>
+                <p>El diseño, código fuente y contenidos de esta web están protegidos por derechos de propiedad intelectual e industrial. Queda prohibida su reproducción sin consentimiento previo.</p>
+                <h3 class="text-white font-bold text-lg">3. Responsabilidad</h3>
+                <p>Yovi Barbershop no se hace responsable de los daños derivados del uso incorrecto del sitio o de interrupciones en el servicio ajenas a su control.</p>
+            `,
+            privacidad: `
+                <h3 class="text-white font-bold text-lg">1. Responsable del Tratamiento</h3>
+                <p>YOVI BARBERSHOP garantiza la protección de sus datos según el Reglamento (UE) 2016/679 (RGPD).</p>
+                <h3 class="text-white font-bold text-lg">2. Finalidad</h3>
+                <p>Los datos facilitados en el formulario de contacto o reserva se usarán exclusivamente para la gestión de citas y atención al cliente.</p>
+                <h3 class="text-white font-bold text-lg">3. Conservación</h3>
+                <p>Sus datos se conservarán mientras exista un interés mutuo para mantener la relación profesional o hasta que usted solicite su supresión.</p>
+            `,
+            cookies: `
+                <h3 class="text-white font-bold text-lg">Uso de Cookies</h3>
+                <p>Esta web utiliza cookies técnicas necesarias para el funcionamiento del sitio y cookies analíticas para entender cómo interactúan los usuarios con nuestra página.</p>
+                <h3 class="text-white font-bold text-lg">Gestión de Cookies</h3>
+                <p>Puede restringir o bloquear las cookies mediante la configuración de su navegador, aunque esto podría afectar a la funcionalidad de algunas secciones de la web.</p>
+            `
+        };
+
+        function showLegal(type) {
+            const titles = { aviso: "Aviso Legal", privacidad: "Política de Privacidad", cookies: "Política de Cookies" };
+            document.getElementById('legalTitle').innerText = titles[type];
+            document.getElementById('legalContent').innerHTML = legalTexts[type];
+            document.getElementById('legalModal').style.display = 'block';
+            document.body.style.overflow = 'hidden';
+        }
+
+        function hideLegal() {
+            document.getElementById('legalModal').style.display = 'none';
+            document.body.style.overflow = 'auto';
+        }
+    </script>
+</body>
+</html>
